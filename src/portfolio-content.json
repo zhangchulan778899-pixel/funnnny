@@ -1,0 +1,837 @@
+{
+  "schemaVersion": 1,
+  "home": {
+    "studioName": "FUNNNNNY",
+    "studioSuffix": "STUDIO",
+    "logo": "/studio-mark.png",
+    "heroImage": "/hero-v2.webp",
+    "heroImageAlt": "黑白建筑柱廊与光影构成",
+    "eyebrow": "FUNNNNNY STUDIO · ARCHITECTURE",
+    "title": "以空间回应",
+    "slogan": "场地与时间",
+    "sloganEnglish": "SPACE · SITE · TIME",
+    "identityName": "建筑设计师 · 范钦威",
+    "identityEnglish": "ARCHITECT / QINWEI FAN",
+    "identityEducation": "西安建筑科技大学 · 建筑学",
+    "worksKicker": "01 / ARCHITECTURE PROJECTS",
+    "worksHeading": "建筑项目"
+  },
+  "profile": {
+    "panelTitle": "PROFILE / 范钦威",
+    "portrait": "/portrait.jpg",
+    "portraitAlt": "范钦威个人肖像",
+    "eyebrow": "ARCHITECT / QINWEI FAN",
+    "titleLines": [
+      "设计始于观察，",
+      "成于克制。"
+    ],
+    "lead": "我是一名建筑学专业的青年设计师，关注建筑与环境、使用者及城市语境之间真实而持久的关系。",
+    "body": "西安建筑科技大学建筑学研究生。在持续的竞赛与实践中，我不断探索可持续策略如何转化为空间语言，也相信好的建筑应兼具理性秩序与人的温度。",
+    "stats": [
+      {
+        "value": "10",
+        "superscript": "+",
+        "label": "设计竞赛奖项"
+      },
+      {
+        "value": "3.51",
+        "superscript": "",
+        "label": "本科 GPA"
+      },
+      {
+        "value": "TOP 10",
+        "superscript": "%",
+        "label": "专业成绩排名"
+      }
+    ],
+    "competitionHeading": "COMPETITIONS / 竞赛经历",
+    "competitionRange": "AWARDS · 2023—2025",
+    "competitions": [
+      {
+        "year": "2025",
+        "title": "全国第七届高等院校绿色建筑技能大赛",
+        "award": "一等奖"
+      },
+      {
+        "year": "2025",
+        "title": "湖南省大学生可持续建筑竞赛",
+        "award": "一等奖"
+      },
+      {
+        "year": "2024",
+        "title": "湖南省大学生可持续建筑竞赛",
+        "award": "二等奖"
+      },
+      {
+        "year": "2024",
+        "title": "园冶杯大学生国际竞赛",
+        "award": "荣誉奖"
+      },
+      {
+        "year": "2024",
+        "title": "首届 D5 杯全国高校设计大赛",
+        "award": "优秀奖 · NO.12"
+      },
+      {
+        "year": "2023",
+        "title": "湖南省大学生可持续建筑竞赛",
+        "award": "三等奖"
+      },
+      {
+        "year": "2023",
+        "title": "湖南省顶峰设计竞赛",
+        "award": "铜奖"
+      },
+      {
+        "year": "2023",
+        "title": "首届湖南省大学生节能减排社会实践与科技竞赛",
+        "award": "三等奖"
+      }
+    ]
+  },
+  "pricing": {
+    "panelTitle": "PRICING / 报价明细",
+    "eyebrow": "STUDIO OF FUNNNNNY",
+    "title": "图纸报价表",
+    "subtitle": "及收款说明",
+    "intro": "以下为基础参考价格，具体费用将根据项目体量、时间与需求确定。",
+    "groups": [
+      {
+        "number": "01",
+        "title": "效果图",
+        "english": "RENDERING",
+        "featured": false,
+        "rows": [
+          {
+            "label": "鸟瞰单张",
+            "price": "¥200–300"
+          },
+          {
+            "label": "人视单张",
+            "price": "¥100–180"
+          }
+        ]
+      },
+      {
+        "number": "02",
+        "title": "技术图纸",
+        "english": "TECHNICAL DRAWING",
+        "featured": false,
+        "rows": [
+          {
+            "label": "平、立、剖面图",
+            "price": "¥100–150"
+          }
+        ]
+      },
+      {
+        "number": "03",
+        "title": "分析图",
+        "english": "ANALYSIS CHART",
+        "featured": false,
+        "rows": [
+          {
+            "label": "分析图",
+            "price": "¥80–120"
+          }
+        ]
+      },
+      {
+        "number": "04",
+        "title": "整套设计",
+        "english": "THE WHOLE DESIGN",
+        "featured": false,
+        "rows": [
+          {
+            "label": "整套设计文本",
+            "price": "¥3,500 起"
+          }
+        ]
+      },
+      {
+        "number": "05",
+        "title": "作品集辅导",
+        "english": "PORTFOLIO GUIDANCE",
+        "featured": true,
+        "rows": [
+          {
+            "label": "作品集优化辅导",
+            "price": "¥900"
+          },
+          {
+            "label": "单个设计作品购买",
+            "price": "¥3,500"
+          }
+        ]
+      }
+    ],
+    "termsTitle": "PAYMENT / 收款说明",
+    "terms": [
+      "预收 60% 定金，剩余 40% 于最后交图、源文件及图纸打包整理后支付。",
+      "对比其他工作室，可以接受多次修改要求。",
+      "下单数量够多，报价可享受优惠。",
+      "整套建筑设计接单，根据预留时间、需求及内容再确定精确报价。"
+    ],
+    "contactLabel": "咨询合作"
+  },
+  "contact": {
+    "email": "fqw19330235175@163.com",
+    "phone": "193 3023 5175",
+    "location": "湖南 · 中国",
+    "tagline": "ARCHITECTURE · DESIGN · COLLABORATION",
+    "kicker": "ABOUT / FUNNNNNY STUDIO",
+    "title": "FUNNNNNY STUDIO",
+    "intro": "我是范钦威，一名关注更新、公共空间与可持续设计的青年建筑设计师。期待与你讨论一个场地、一段记忆，或一个尚未成形的想法。",
+    "qrHeading": "保持联系",
+    "qrEnglish": "STAY CONNECTED",
+    "qrText": "扫码添加微信或关注小红书，也可点击二维码查看大图。",
+    "qrCodes": [
+      {
+        "label": "微信",
+        "english": "WECHAT",
+        "image": "/contact/wechat.jpg"
+      },
+      {
+        "label": "小红书",
+        "english": "REDNOTE",
+        "image": "/contact/xiaohongshu.jpg"
+      }
+    ],
+    "showcaseHeading": "SELECTED ARCHITECTURE",
+    "showcaseHint": "自动轮播 · 滚轮 / 触摸可控制",
+    "signature": "FUNNNNNY STUDIO · 2026"
+  },
+  "collaborations": {
+    "kicker": "02 / COLLABORATION",
+    "title": "合作展示",
+    "description": "从建筑到表达，承接多尺度设计委托。",
+    "collections": [
+      {
+        "num": "01",
+        "title": "建筑设计",
+        "english": "ARCHITECTURAL DESIGN",
+        "description": "面向住宅、公共建筑与更新项目，提供概念构思、空间推演、方案深化及建筑表现等完整设计服务。",
+        "projects": [
+          {
+            "id": "C01",
+            "title": "旧址新序——鹤岭镇废弃铁路维修站活化改造设计",
+            "subtitle": "工业遗产活化改造 / 商业委托",
+            "year": "2026",
+            "image": "/commercial-architecture-01/cover.jpg",
+            "source": "",
+            "description": "",
+            "viewerSubtitle": "建筑设计商单 / 工业遗产活化改造 / 完整方案展示",
+            "gallery": [
+              {
+                "src": "/commercial-architecture-01/page-02.jpg",
+                "caption": "整体鸟瞰 · OVERALL AERIAL VIEW"
+              },
+              {
+                "src": "/commercial-architecture-01/page-05.jpg",
+                "caption": "项目背景 · PROJECT BACKGROUND"
+              },
+              {
+                "src": "/commercial-architecture-01/page-07.jpg",
+                "caption": "区位分析 · LOCATION ANALYSIS"
+              },
+              {
+                "src": "/commercial-architecture-01/page-08.jpg",
+                "caption": "场地现状 · SITE CONDITIONS"
+              },
+              {
+                "src": "/commercial-architecture-01/page-09.jpg",
+                "caption": "设计逻辑 · DESIGN LOGIC"
+              },
+              {
+                "src": "/commercial-architecture-01/page-11.jpg",
+                "caption": "现状建筑分析 · EXISTING BUILDING ANALYSIS"
+              },
+              {
+                "src": "/commercial-architecture-01/page-12.jpg",
+                "caption": "设计策略 · DESIGN STRATEGY"
+              },
+              {
+                "src": "/commercial-architecture-01/page-14.jpg",
+                "caption": "总平面图 · SITE PLAN"
+              },
+              {
+                "src": "/commercial-architecture-01/page-15.jpg",
+                "caption": "首层平面图 · FIRST FLOOR PLAN"
+              },
+              {
+                "src": "/commercial-architecture-01/page-16.jpg",
+                "caption": "首层功能分析 · FIRST FLOOR PROGRAM"
+              },
+              {
+                "src": "/commercial-architecture-01/page-17.jpg",
+                "caption": "二层平面图 · SECOND FLOOR PLAN"
+              },
+              {
+                "src": "/commercial-architecture-01/page-18.jpg",
+                "caption": "二层功能分析 · SECOND FLOOR PROGRAM"
+              },
+              {
+                "src": "/commercial-architecture-01/page-19.jpg",
+                "caption": "三层平面图 · THIRD FLOOR PLAN"
+              },
+              {
+                "src": "/commercial-architecture-01/page-20.jpg",
+                "caption": "屋顶平面图 · ROOF PLAN"
+              },
+              {
+                "src": "/commercial-architecture-01/page-21.jpg",
+                "caption": "建筑剖面一 · SECTION 01"
+              },
+              {
+                "src": "/commercial-architecture-01/page-22.jpg",
+                "caption": "建筑剖面二 · SECTION 02"
+              },
+              {
+                "src": "/commercial-architecture-01/page-23.jpg",
+                "caption": "建筑立面一 · ELEVATION 01"
+              },
+              {
+                "src": "/commercial-architecture-01/page-24.jpg",
+                "caption": "建筑立面二 · ELEVATION 02"
+              },
+              {
+                "src": "/commercial-architecture-01/page-26.jpg",
+                "caption": "方案鸟瞰 · PROPOSAL AERIAL VIEW"
+              },
+              {
+                "src": "/commercial-architecture-01/page-27.jpg",
+                "caption": "入口透视 · ENTRANCE PERSPECTIVE"
+              },
+              {
+                "src": "/commercial-architecture-01/page-28.jpg",
+                "caption": "连廊空间 · CORRIDOR SPACE"
+              },
+              {
+                "src": "/commercial-architecture-01/page-29.jpg",
+                "caption": "庭院界面 · COURTYARD FRONTAGE"
+              },
+              {
+                "src": "/commercial-architecture-01/page-30.jpg",
+                "caption": "建筑立面效果 · FACADE VIEW"
+              }
+            ]
+          },
+          {
+            "id": "C02",
+            "title": "湖南工程学院南苑改造",
+            "subtitle": "校园更新 / 景观改造 / 公共空间营造",
+            "year": "—",
+            "image": "/project-02-nanyuan/cover.webp",
+            "source": "",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": [
+              {
+                "src": "/project-02-nanyuan/stadium.webp",
+                "caption": "天赋运动场 · SKY DOME STADIUM"
+              },
+              {
+                "src": "/project-02-nanyuan/spring-recruitment.webp",
+                "caption": "春季招聘场景 · SPRING RECRUITMENT"
+              },
+              {
+                "src": "/project-02-nanyuan/square-update.webp",
+                "caption": "环韵广场立面 · HUANYUN SQUARE ELEVATION"
+              },
+              {
+                "src": "/project-02-nanyuan/huanyun-square.webp",
+                "caption": "环韵广场鸟瞰 · HUANYUN SQUARE AERIAL VIEW"
+              },
+              {
+                "src": "/project-02-nanyuan/basketball-court.webp",
+                "caption": "潮流广场 · BASKETBALL COURT RENEWAL"
+              },
+              {
+                "src": "/project-02-nanyuan/green-lawn.webp",
+                "caption": "拾光石语坪 · LIGHT AND STONE TABLES"
+              },
+              {
+                "src": "/project-02-nanyuan/green-shade.webp",
+                "caption": "绿荫步道 · GREEN SHADE WALKWAY"
+              },
+              {
+                "src": "/project-02-nanyuan/school-gate.webp",
+                "caption": "南苑校门更新 · NANYUAN SCHOOL GATE"
+              },
+              {
+                "src": "/project-02-nanyuan/old-new-dialogue.webp",
+                "caption": "新旧对话 · OLD MEMORIES AND NEW WEAVING"
+              },
+              {
+                "src": "/project-02-nanyuan/lantern-festival.webp",
+                "caption": "游灯迷 · LANTERN FESTIVAL"
+              },
+              {
+                "src": "/project-02-nanyuan/after-rain.webp",
+                "caption": "雨后绿荫 · GREEN SHADE AFTER RAIN"
+              }
+            ]
+          },
+          {
+            "id": "C03",
+            "title": "农田旁的厂房",
+            "subtitle": "工业厂房改造 / 乡村更新 / 建筑再生",
+            "year": "—",
+            "image": "/farmland-factory/cover.jpg",
+            "source": "",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": [
+              {
+                "src": "/farmland-factory/cover.jpg",
+                "caption": "整体鸟瞰 · OVERALL AERIAL VIEW"
+              },
+              {
+                "src": "/farmland-factory/night-01.webp",
+                "caption": "夜景一 · NIGHT VIEW 01"
+              },
+              {
+                "src": "/farmland-factory/night-02.webp",
+                "caption": "夜景二 · NIGHT VIEW 02"
+              },
+              {
+                "src": "/farmland-factory/night-03.webp",
+                "caption": "夜景三 · NIGHT VIEW 03"
+              },
+              {
+                "src": "/farmland-factory/rain-01.webp",
+                "caption": "雨景 · RAINY VIEW"
+              }
+            ]
+          },
+          {
+            "id": "01.04",
+            "title": "建筑设计项目 04",
+            "subtitle": "PROJECT FRAMEWORK / 内容待补充",
+            "year": "—",
+            "image": "/collaboration-placeholders/placeholder-02.jpg",
+            "source": "https://www.gooood.cn/category/type/architecture",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": null
+          }
+        ]
+      },
+      {
+        "num": "02",
+        "title": "小设计",
+        "english": "SMALL-SCALE DESIGN",
+        "description": "承接空间装置、展陈节点、景观小品与局部改造，以轻量尺度回应具体场景与真实使用需求。",
+        "projects": [
+          {
+            "id": "S01",
+            "title": "光遇——建造节装置设计",
+            "subtitle": "建造节装置 / 木构搭建 / 光影空间",
+            "year": "—",
+            "image": "/small-design-01/effect-01.jpg",
+            "source": "",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": [
+              {
+                "src": "/small-design-01/effect-01.jpg",
+                "caption": "林下光影效果 · FOREST LIGHT VIEW 01"
+              },
+              {
+                "src": "/small-design-01/effect-02.jpg",
+                "caption": "装置透视效果 · PAVILION PERSPECTIVE"
+              },
+              {
+                "src": "/small-design-01/effect-03.jpg",
+                "caption": "装置正立面效果 · FRONT ELEVATION VIEW"
+              },
+              {
+                "src": "/small-design-01/presentation-board.jpg",
+                "caption": "设计展板 · PRESENTATION BOARD"
+              }
+            ]
+          },
+          {
+            "id": "S02",
+            "title": "“乡愁”图书馆",
+            "subtitle": "水岸图书馆 / 月亮意象 / 沉浸式光影空间",
+            "year": "—",
+            "image": "/small-design-02/water-reflection.jpg",
+            "source": "",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": [
+              {
+                "src": "/small-design-02/skylight.jpg",
+                "caption": "采光天窗 · DAYLIGHT SKYLIGHT"
+              },
+              {
+                "src": "/small-design-02/riverside-dialogue.jpg",
+                "caption": "隔江对话 · DIALOGUE ACROSS THE RIVER"
+              },
+              {
+                "src": "/small-design-02/geometric-form.jpg",
+                "caption": "几何造型 · GEOMETRIC FORM"
+              },
+              {
+                "src": "/small-design-02/spatial-section.jpg",
+                "caption": "空间剖面 · SPATIAL SECTION"
+              },
+              {
+                "src": "/small-design-02/water-reflection.jpg",
+                "caption": "水面倒影 · WATER REFLECTION"
+              },
+              {
+                "src": "/small-design-02/nostalgia.jpg",
+                "caption": "乡愁意境 · NOSTALGIA VIEW"
+              },
+              {
+                "src": "/small-design-02/moon-concept.jpg",
+                "caption": "月亮意象 · MOON CONCEPT"
+              }
+            ]
+          },
+          {
+            "id": "02.03",
+            "title": "小设计项目 03",
+            "subtitle": "PROJECT FRAMEWORK / 内容待补充",
+            "year": "—",
+            "image": "/collaboration-placeholders/placeholder-03.jpg",
+            "source": "https://www.gooood.cn/category/type/architecture",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": null
+          },
+          {
+            "id": "02.04",
+            "title": "小设计项目 04",
+            "subtitle": "PROJECT FRAMEWORK / 内容待补充",
+            "year": "—",
+            "image": "/collaboration-placeholders/placeholder-04.jpg",
+            "source": "https://www.gooood.cn/category/type/architecture",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": null
+          }
+        ]
+      },
+      {
+        "num": "03",
+        "title": "作品分享",
+        "english": "PORTFOLIO SHARING",
+        "description": "持续整理设计过程、图纸表达与作品集经验，也欢迎围绕建筑学习与创作展开内容合作。",
+        "projects": [
+          {
+            "id": "03.01",
+            "title": "作品分享项目 01",
+            "subtitle": "PROJECT FRAMEWORK / 内容待补充",
+            "year": "—",
+            "image": "/collaboration-placeholders/placeholder-09.jpg",
+            "source": "https://www.gooood.cn/alila-yangshuo-china-by-vector-architects.htm",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": null
+          },
+          {
+            "id": "03.02",
+            "title": "作品分享项目 02",
+            "subtitle": "PROJECT FRAMEWORK / 内容待补充",
+            "year": "—",
+            "image": "/collaboration-placeholders/placeholder-10.jpg",
+            "source": "https://www.gooood.cn/category/type/architecture",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": null
+          },
+          {
+            "id": "03.03",
+            "title": "作品分享项目 03",
+            "subtitle": "PROJECT FRAMEWORK / 内容待补充",
+            "year": "—",
+            "image": "/collaboration-placeholders/rapid-design.jpg",
+            "source": "https://www.gooood.cn/category/type/architecture",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": null
+          },
+          {
+            "id": "03.04",
+            "title": "作品分享项目 04",
+            "subtitle": "PROJECT FRAMEWORK / 内容待补充",
+            "year": "—",
+            "image": "/collaboration-placeholders/portfolio-sharing.jpg",
+            "source": "https://www.gooood.cn/category/type/architecture",
+            "description": "",
+            "viewerSubtitle": "",
+            "gallery": null
+          }
+        ]
+      }
+    ]
+  },
+  "book": {
+    "title": "作品集",
+    "english": "PORTFOLIO",
+    "eyebrow": "FUNNNNNY STUDIO",
+    "pdf": ""
+  },
+  "works": [
+    {
+      "index": "01",
+      "title": "画院庭生·隆回滩头传统民居改造",
+      "subtitle": "第七届全国绿建一等奖",
+      "year": "2025",
+      "image": "/project-01-cover.jpg",
+      "logo": "/project-logo-01.png",
+      "description": "",
+      "gallery": [
+        {
+          "src": "/project-01-gallery/aerial.jpg",
+          "caption": "整体鸟瞰 · OVERALL AERIAL VIEW"
+        },
+        {
+          "src": "/project-01-gallery/winter-aerial.jpg",
+          "caption": "冬季鸟瞰 · WINTER AERIAL VIEW"
+        },
+        {
+          "src": "/project-01-gallery/entrance-bridge.jpg",
+          "caption": "入户桥 · ENTRANCE BRIDGE"
+        },
+        {
+          "src": "/project-01-gallery/waterside.jpg",
+          "caption": "水系界面 · WATERSIDE INTERFACE"
+        },
+        {
+          "src": "/project-01-gallery/roof-corridor.jpg",
+          "caption": "屋顶连廊 · ROOFTOP CORRIDOR"
+        },
+        {
+          "src": "/project-01-gallery/papermaking-workshop.jpg",
+          "caption": "抄纸作坊 · PAPERMAKING WORKSHOP"
+        }
+      ]
+    },
+    {
+      "index": "02",
+      "title": "第二地面上·挂咀州老船厂改造",
+      "subtitle": "湖南省可持续一等奖",
+      "year": "2025",
+      "image": "/project-02.webp",
+      "logo": "/project-logo-02.png",
+      "description": "",
+      "gallery": [
+        {
+          "src": "/project-02-gallery/autumn-aerial.jpg",
+          "caption": "秋季鸟瞰 · AUTUMN AERIAL VIEW"
+        },
+        {
+          "src": "/project-02-gallery/farmland-water-tower.jpg",
+          "caption": "农田水塔 · FARMLAND WATER TOWER"
+        },
+        {
+          "src": "/project-02-gallery/night-view-01.jpg",
+          "caption": "夜景一 · NIGHT VIEW 01"
+        },
+        {
+          "src": "/project-02-gallery/night-view-02.jpg",
+          "caption": "夜景二 · NIGHT VIEW 02"
+        },
+        {
+          "src": "/project-02-gallery/night-view-03.jpg",
+          "caption": "夜景三 · NIGHT VIEW 03"
+        },
+        {
+          "src": "/project-02-gallery/waterside-reflection.jpg",
+          "caption": "湖畔倒影 · WATERSIDE REFLECTION"
+        }
+      ]
+    },
+    {
+      "index": "03",
+      "title": "延景·融生—青少年活动中心设计",
+      "subtitle": "城市设计 / 青少年公共活动空间",
+      "year": "2024",
+      "image": "/project-03-cover.jpg",
+      "logo": "/project-logo-03.png",
+      "description": "",
+      "gallery": [
+        {
+          "src": "/project-03-gallery/autumn-aerial.jpg",
+          "caption": "秋季鸟瞰 · AUTUMN AERIAL VIEW"
+        },
+        {
+          "src": "/project-03-gallery/autumn-view.jpg",
+          "caption": "秋季全景 · AUTUMN PANORAMA"
+        },
+        {
+          "src": "/project-03-gallery/wave-polycarbonate.jpg",
+          "caption": "波浪阳光板 · WAVE POLYCARBONATE FACADE"
+        },
+        {
+          "src": "/project-03-gallery/vertical-circulation.jpg",
+          "caption": "垂直交通 · VERTICAL CIRCULATION"
+        },
+        {
+          "src": "/project-03-gallery/platform.jpg",
+          "caption": "共享平台 · SHARED PLATFORM"
+        },
+        {
+          "src": "/project-03-gallery/studio-hall.jpg",
+          "caption": "演播厅 · STUDIO HALL"
+        }
+      ]
+    },
+    {
+      "index": "04",
+      "title": "旧构新生·鹤岭镇火车维修站更新",
+      "subtitle": "毕业设计 / 工业遗产保护 / 适应性改造",
+      "year": "2026",
+      "image": "/project-04.jpg",
+      "logo": "/project-logo-04.png",
+      "description": "",
+      "gallery": [
+        {
+          "src": "/project-04-gallery/autumn-aerial.jpg",
+          "caption": "秋季鸟瞰 · AUTUMN AERIAL VIEW"
+        },
+        {
+          "src": "/project-04-gallery/aerial.jpg",
+          "caption": "整体鸟瞰 · OVERALL AERIAL VIEW"
+        },
+        {
+          "src": "/project-04-gallery/spring-equinox.jpg",
+          "caption": "春分时景 · SPRING EQUINOX"
+        },
+        {
+          "src": "/project-04-gallery/grassland.jpg",
+          "caption": "草地界面 · GRASSLAND FRONTAGE"
+        },
+        {
+          "src": "/project-04-gallery/vertical-circulation.jpg",
+          "caption": "垂直交通 · VERTICAL CIRCULATION"
+        },
+        {
+          "src": "/project-04-gallery/office-area.jpg",
+          "caption": "办公区 · OFFICE AREA"
+        },
+        {
+          "src": "/project-04-gallery/overall-space.jpg",
+          "caption": "整体空间 · OVERALL SPACE"
+        },
+        {
+          "src": "/project-04-gallery/courtyard.jpg",
+          "caption": "庭院 · COURTYARD"
+        },
+        {
+          "src": "/project-04-gallery/lounge-area.jpg",
+          "caption": "休闲区 · LOUNGE AREA"
+        },
+        {
+          "src": "/project-04-gallery/night-view.jpg",
+          "caption": "夜景 · NIGHT VIEW"
+        }
+      ]
+    },
+    {
+      "index": "05",
+      "title": "重启·邻脉—基于张谷英村村落研究设计",
+      "subtitle": "湖南省可持续二等奖 / 概念设计 / 村落研究",
+      "year": "2023",
+      "image": "/project-05.jpg",
+      "logo": "/project-logo-05.png",
+      "description": "",
+      "gallery": [
+        {
+          "src": "/project-05-gallery/aerial.jpg",
+          "caption": "整体鸟瞰 · OVERALL AERIAL VIEW"
+        },
+        {
+          "src": "/project-05-gallery/entrance.jpg",
+          "caption": "入口界面 · ENTRANCE FRONTAGE"
+        },
+        {
+          "src": "/project-05-gallery/courtyard.jpg",
+          "caption": "庭院 · COURTYARD"
+        },
+        {
+          "src": "/project-05-gallery/tea-room.jpg",
+          "caption": "茶室 · TEA ROOM"
+        },
+        {
+          "src": "/project-05-gallery/guest-room.jpg",
+          "caption": "客房 · GUEST ROOM"
+        }
+      ]
+    },
+    {
+      "index": "06",
+      "title": "浪·科技产业楼设计",
+      "subtitle": "科技产业建筑 / 产业园区 / 公共空间",
+      "year": "2026",
+      "image": "/project-06-gallery/aerial.jpg",
+      "logo": "/project-logo-06.png",
+      "description": "",
+      "gallery": [
+        {
+          "src": "/project-06-gallery/aerial.jpg",
+          "caption": "整体鸟瞰 · OVERALL AERIAL VIEW"
+        },
+        {
+          "src": "/project-06-gallery/plaza.jpg",
+          "caption": "入口广场 · ENTRANCE PLAZA"
+        },
+        {
+          "src": "/project-06-gallery/floating-corridor.jpg",
+          "caption": "悬浮廊道 · FLOATING CORRIDOR"
+        },
+        {
+          "src": "/project-06-gallery/rear-view.jpg",
+          "caption": "建筑背面 · REAR VIEW"
+        }
+      ]
+    },
+    {
+      "index": "07",
+      "title": "THE VERTICAL LAST MILE",
+      "subtitle": "西安陕西外贸大楼无人机物流枢纽改造",
+      "year": "2026",
+      "image": "/managed-portfolio/1782b07f6c6a20408cfbb01fbd4821db6153640778307bfc861c80956eb51943.jpg",
+      "logo": "/managed-portfolio/3f841728c36d4192c70b301834105de1f5cb0678147f174f3c5ba6942ce67e50.jpg",
+      "description": "This project explores the adaptive reuse of the Shaanxi Foreign Trade Building on Lianhu Road in Xi’an, transforming an existing office building into an integrated ground and aerial logistics hub serving the historic urban core.\nAutomated sorting systems, intelligent vertical storage, dedicated external elevators for food delivery, and multi-level drone landing platforms are introduced to create a vertically integrated distribution system. The ground floor accommodates parcel handling and courier pickup, while upper floors support sorting, temporary storage, and vertical transport. Dedicated elevators connect food delivery operations directly to the drone platforms, separating circulation routes and streamlining distribution.\nUnder the hypothetical assumption of unrestricted drone operations within Xi’an’s city walls, the proposal coordinates small and large delivery drones through time-sharing and flexible landing pad configurations. These strategies enhance spatial utilization and delivery efficiency, offering a new approach to logistics infrastructure renewal in densely built historic urban areas.\n本设计以西安市莲湖路的陕西外贸大楼为改造对象，探索低空物流背景下既有办公建筑的更新策略，将其转型为服务老城的空地协同物流配送中心。\n方案通过植入自动分拣系统、垂直智慧仓储、外挂外卖电梯及多层无人机起降平台，构建立体化配送体系。首层承担货物集散与骑手取货，楼内组织快递分拣、暂存及垂直输送，外卖通过专用电梯直达起降平台，实现不同业态的流线分离与高效衔接。\n在西安城墙内无人机飞行全面开放的课设假设下，方案采用大小型无人机协同配送，通过起降平台的分时复用与机位转换，提高空间利用率与配送效率，探索高密度老城区物流基础设施更新的新模式。",
+      "gallery": [
+        {
+          "src": "/managed-portfolio/79b33f3ea2bb4c2d51dce2f4f88a72bf6f15d777bebd0a5851878e8094dcba28.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/managed-portfolio/1782b07f6c6a20408cfbb01fbd4821db6153640778307bfc861c80956eb51943.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/managed-portfolio/871bc07dca35017f9233a3a7358fa9246b118590af5b4d0861aeb071d0cf51a3.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/managed-portfolio/83269d8a1dc668097ed26272149247008cd4a8196343fc74df2db85298df737a.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/managed-portfolio/2dda03754b8d35109241ce0bb38fc5d9939525c95de76d2d261d51cd799e6ac3.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/managed-portfolio/8a28cd2ec4941f8c1263923122913812272f00a6b0d0c4b48edb7919696137f0.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/managed-portfolio/08d432da96dcc2819e147f5daaf5ea39f148ad38e635a2ea5272e399f832e8b4.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/managed-portfolio/de4336647256b46e23ed31f2ec66d18974fad2b3f708018b75d292ae3fd30c2d.jpg",
+          "caption": ""
+        }
+      ]
+    }
+  ]
+}
