@@ -1,22 +1,15 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
-import { Mail, Phone, MapPin, MoveRight, Moon, Sun, X } from 'lucide-react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Mail, Phone, MapPin, MoveRight, Moon, Sun } from 'lucide-react'
 import PortfolioDialog from './components/PortfolioDialog'
+import DrawingArchive, { Viewer } from './components/DrawingArchive'
+import { LanguageToggle, LocaleProvider, useLocale } from './language'
+import './english.css'
 
 import content from './portfolio-content.json'
+import thumbnails from './sleeve-images.json'
 
-const { works: projects, home, profile, pricing, contact, collaborations, book } = content
-const studioTitle = [home.studioName, home.studioSuffix].filter(Boolean).join(' ')
-
-const collaborationCollections = collaborations.collections.map((collection) => ({
-  ...collection,
-  projects: collection.projects.map(({ gallery, description, viewerSubtitle, ...card }) => ({
-    ...card,
-    project: Array.isArray(gallery) ? {
-      index: card.id, title: card.title, subtitle: viewerSubtitle || card.subtitle,
-      year: card.year, image: card.image, description, gallery,
-    } : null,
-  })),
-}))
+const studioTitle = [content.home.studioName, content.home.studioSuffix].filter(Boolean).join(' ')
+const translations = Object.fromEntries((content.translations?.entries || []).map(({source, english}) => [source, english]))
 
 function DeferredImage({ src, alt, className, rootMargin = '600px 0px', ...props }) {
   const imageRef = useRef(null)
@@ -41,6 +34,7 @@ function DeferredImage({ src, alt, className, rootMargin = '600px 0px', ...props
 }
 
 function CollaborationCarousel({ collection, onOpenProject }) {
+  const { t } = useLocale()
   const scrollerRef = useRef(null)
 
   useEffect(() => {
@@ -128,25 +122,23 @@ function CollaborationCarousel({ collection, onOpenProject }) {
   }, [])
 
   return (
-    <div ref={scrollerRef} className="collaboration-row-loop" aria-label={`${collection.title}项目横向循环展示`}>
-      <div className="collaboration-row-track">
+    <div ref={scrollerRef} className="collaboration-row-loop" aria-label={collection.title + t('项目横向循环展示', ' project gallery')}>
+      <div className="collaboration-row-track" style={{'--columns': Math.max(4, collection.projects.length)}}>
         {[true, false, true].map((isClone, setIndex) => (
           <div className="collaboration-loop-set" key={setIndex} aria-hidden={isClone || undefined}>
             {collection.projects.map((item, index) => (
-              <article className="collaboration-row-project" key={`${item.id}-${setIndex}`}>
-                {item.project ? (
-                  <button type="button" tabIndex={isClone ? -1 : undefined} className="collaboration-row-cover" onClick={() => onOpenProject(item.project)} aria-label={`查看${item.title}项目详情`}>
-                    <DeferredImage src={item.image} alt={isClone ? '' : item.title} />
-                    <span>查看项目 <MoveRight size={14} /></span>
-                  </button>
-                ) : (
-                  <div className="collaboration-row-cover is-placeholder">
-                    <DeferredImage src={item.image} alt={isClone ? '' : `${item.title}临时示意图`} />
-                    <span>内容待补充</span>
-                  </div>
-                )}
+              <article className="collaboration-row-project" key={item.id}>
+                <button type="button" tabIndex={isClone ? -1 : undefined} aria-haspopup="dialog"
+                  className={'collaboration-row-cover' + (item.gallery ? '' : ' is-placeholder')}
+                  onClick={() => onOpenProject(index)} aria-label={t('查看', 'View ') + item.title}>
+                  <DeferredImage src={thumbnails[item.image] || item.image} alt={isClone ? '' : item.title} />
+                  {item.gallery ? <span>{t('查看项目', 'View project')} <MoveRight size={14} /></span>
+                    : <span>{t('内容待补充', 'Coming soon')}</span>}
+                </button>
                 <div className="collaboration-row-caption"><span>{collection.num}.{String(index + 1).padStart(2, '0')}</span><strong>{item.title}</strong></div>
-                {item.source && <a tabIndex={isClone ? -1 : undefined} className="collaboration-row-source" href={item.source} target="_blank" rel="noreferrer">{item.source.startsWith('https://www.gooood.cn/') ? '临时示意图 · gooood' : '参考图来源'}</a>}
+                {item.source && <a tabIndex={isClone ? -1 : undefined} className="collaboration-row-source" href={item.source} target="_blank" rel="noreferrer">
+                  {item.source.startsWith('https://www.gooood.cn/') ? t('临时示意图 · gooood', 'Reference image · gooood') : t('参考图来源', 'Image source')}
+                </a>}
               </article>
             ))}
           </div>
@@ -156,7 +148,8 @@ function CollaborationCarousel({ collection, onOpenProject }) {
   )
 }
 
-function ContactProjectLoop({ onOpenProject }) {
+function ContactProjectLoop({ onOpenProject, projects }) {
+  const { t } = useLocale()
   const scrollerRef = useRef(null)
 
   useEffect(() => {
@@ -297,13 +290,13 @@ function ContactProjectLoop({ onOpenProject }) {
   }, [])
 
   return (
-    <div className="contact-project-loop" ref={scrollerRef} aria-label="建筑项目循环画廊">
+    <div className="contact-project-loop" ref={scrollerRef} aria-label={t('建筑项目循环画廊', 'Architecture project gallery')}>
       <div className="contact-project-track">
         {[true, false, true].map((isDuplicate, setIndex) => (
           <div className="contact-project-set" key={setIndex} aria-hidden={isDuplicate || undefined}>
             {projects.map((project) => (
-              <button className="contact-project-card" type="button" key={`${setIndex}-${project.index}`} tabIndex={isDuplicate ? -1 : 0} onClick={() => onOpenProject(project)} aria-label={`查看${project.title}`}>
-                <span className="contact-project-image"><DeferredImage src={project.image} alt="" /></span>
+              <button className="contact-project-card" type="button" key={`${setIndex}-${project.index}`} tabIndex={isDuplicate ? -1 : 0} onClick={() => onOpenProject(project)} aria-label={t('查看', 'View ') + project.title}>
+                <span className="contact-project-image"><DeferredImage src={thumbnails[project.image] || project.image} alt="" /></span>
                 <span className="contact-project-caption"><small>{project.index}</small><strong>{project.title}</strong></span>
               </button>
             ))}
@@ -314,7 +307,9 @@ function ContactProjectLoop({ onOpenProject }) {
   )
 }
 
-function ContactSection({ onOpenProject }) {
+function ContactSection({ onOpenProject, data }) {
+  const { t, en } = useLocale()
+  const { home, contact, drawings, collaborations, works } = data
   const [copied, setCopied] = useState(false)
 
   const copyEmail = async () => {
@@ -335,17 +330,18 @@ function ContactSection({ onOpenProject }) {
           <h2>{contact.title}</h2>
           <p className="contact-intro">{contact.intro}</p>
           <div className="contact-actions is-visible">
-            {collaborationCollections.map((collection) => <a key={collection.num} href="#collaboration">{collection.title}</a>)}
-            {contact.email && <button type="button" className="contact-email" onClick={copyEmail}><span>{copied ? '邮箱已复制' : '联系我：'}<u>{contact.email}</u></span><i aria-hidden="true" /></button>}
+            {collaborations.collections.map((collection) => <a key={collection.num} href={'#collection-' + collection.num}>{collection.title}</a>)}
+            <a href="#drawings">{drawings.title}</a>
+            {contact.email && <button type="button" className="contact-email" onClick={copyEmail}><span>{copied ? t('邮箱已复制', 'Copied · ') : t('联系我：', 'Email · ')}<u>{contact.email}</u></span><i aria-hidden="true" /></button>}
           </div>
         </div>
-        {contact.qrCodes.some((code) => code.image) && <aside className="contact-qr-panel" aria-label="社交平台二维码联系方式">
-          <div className="contact-qr-heading"><span>{contact.qrHeading}</span><small>{contact.qrEnglish}</small></div>
+        {contact.qrCodes.some((code) => code.image) && <aside className="contact-qr-panel" aria-label={t('社交平台二维码联系方式', 'Social media QR codes')}>
+          <div className="contact-qr-heading"><span>{contact.qrHeading}</span>{!en && <small>{contact.qrEnglish}</small>}</div>
           <div className="contact-qr-grid">
             {contact.qrCodes.filter((code) => code.image).map((code) => (
-              <a className="contact-qr-card" key={code.label} href={code.image} target="_blank" rel="noreferrer" aria-label={`查看${code.label}二维码大图`}>
-                <img src={code.image} alt={`${home.studioName} ${code.label}二维码`} loading="lazy" decoding="async" />
-                <span>{code.label} <small>{code.english}</small></span>
+              <a className="contact-qr-card" key={code.label} href={code.image} target="_blank" rel="noreferrer" aria-label={t('查看' + code.label + '二维码大图', 'Open ' + code.label + ' QR code')}>
+                <img src={code.image} alt={home.studioName + ' ' + code.label + t('二维码', ' QR code')} loading="lazy" decoding="async" />
+                <span>{code.label} {!en && <small>{code.english}</small>}</span>
               </a>
             ))}
           </div>
@@ -353,199 +349,41 @@ function ContactSection({ onOpenProject }) {
         </aside>}
       </div>
       <div className="contact-project-heading shell"><span>{contact.showcaseHeading}</span><p>{contact.showcaseHint}</p></div>
-      <ContactProjectLoop onOpenProject={onOpenProject} />
+      <ContactProjectLoop projects={works} onOpenProject={onOpenProject} />
       <div className="contact-bottom shell"><span>{contact.signature}</span><span>{contact.location}</span><a href="#home">BACK TO TOP ↑</a></div>
     </footer>
   )
 }
 
-function ProjectViewer({ project, onClose }) {
-  const viewportRef = useRef(null)
-  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 })
-  const scrollFrameRef = useRef(null)
-  const currentIndexRef = useRef(0)
-  const wheelLockRef = useRef(false)
-  const wheelResetRef = useRef(null)
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const gallery = project.gallery?.length ? project.gallery : [{ src: project.image, caption: '项目主效果图 · PROJECT VIEW' }]
-
-  const goTo = (nextIndex) => {
-    const boundedIndex = Math.max(0, Math.min(gallery.length - 1, nextIndex))
-    const viewport = viewportRef.current
-    if (viewport) viewport.scrollTo({ left: viewport.clientWidth * boundedIndex, behavior: 'smooth' })
-    currentIndexRef.current = boundedIndex
-    setCurrentIndex(boundedIndex)
-  }
-
+function Portfolio({ drawings, source }) {
+  const { t, en, lang, localize } = useLocale()
+  const data = useMemo(() => localize({ ...source, drawings }), [source, drawings, localize])
+  const { works: projects, home, profile, pricing, contact, collaborations, book } = data
+  const groups = useMemo(() => [
+    { id: 'works', kicker: home.worksKicker, title: home.worksHeading, projects },
+    ...collaborations.collections.map(group => ({
+      ...group, id: 'collection-' + group.num,
+      kicker: group.num + ' / ' + (en ? 'COLLABORATION' : group.english),
+    })),
+  ].map(group => ({
+    ...group,
+    folders: group.projects.map(project => ({
+      ...project,
+      gallery: project.gallery?.length ? project.gallery : [{src:project.image, caption:project.subtitle}],
+    })),
+  })), [data, en])
+  const [open, setOpen] = useState(null)
+  const openProject = (id, index) => setOpen({id, index})
+  const currentGroup = groups.find(group => group.id === open?.id)
   useEffect(() => {
-    const viewport = viewportRef.current
-    if (!viewport) return undefined
-
-    const handleWheel = (event) => {
-      if (event.target.closest?.('details')) return
-      const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX
-      if (Math.abs(delta) < 8) return
-      event.preventDefault()
-      if (wheelLockRef.current) return
-
-      const nextIndex = currentIndexRef.current + (delta > 0 ? 1 : -1)
-      const boundedIndex = Math.max(0, Math.min(gallery.length - 1, nextIndex))
-      if (boundedIndex === currentIndexRef.current) return
-
-      wheelLockRef.current = true
-      goTo(boundedIndex)
-      wheelResetRef.current = window.setTimeout(() => {
-        wheelLockRef.current = false
-        wheelResetRef.current = null
-      }, 480)
+    if (/^#(works|contact|collaboration|collection-[\w.-]+)$/.test(location.hash)) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})
     }
-
-    viewport.addEventListener('wheel', handleWheel, { passive: false })
-    return () => {
-      viewport.removeEventListener('wheel', handleWheel)
-      if (wheelResetRef.current !== null) window.clearTimeout(wheelResetRef.current)
-      wheelResetRef.current = null
-      wheelLockRef.current = false
-    }
-  }, [gallery.length])
-
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
-      if (event.key === 'ArrowLeft') goTo(currentIndex - 1)
-      if (event.key === 'ArrowRight') goTo(currentIndex + 1)
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-      if (scrollFrameRef.current !== null) {
-        window.cancelAnimationFrame(scrollFrameRef.current)
-        scrollFrameRef.current = null
-      }
-    }
-  }, [currentIndex, onClose])
-
-  const handleScroll = (event) => {
-    const viewport = event.currentTarget
-    if (scrollFrameRef.current !== null) return
-    scrollFrameRef.current = window.requestAnimationFrame(() => {
-      scrollFrameRef.current = null
-      const nextIndex = Math.round(viewport.scrollLeft / viewport.clientWidth)
-      currentIndexRef.current = nextIndex
-      setCurrentIndex(nextIndex)
-    })
-  }
-
-  const startDrag = (event) => {
-    if (event.target.closest?.('details')) return
-    const viewport = event.currentTarget
-    dragRef.current = { active: true, startX: event.clientX, scrollLeft: viewport.scrollLeft }
-    viewport.setPointerCapture(event.pointerId)
-    viewport.classList.add('is-dragging')
-  }
-
-  const moveDrag = (event) => {
-    if (!dragRef.current.active) return
-    event.currentTarget.scrollLeft = dragRef.current.scrollLeft - (event.clientX - dragRef.current.startX)
-  }
-
-  const endDrag = (event) => {
-    if (!dragRef.current.active) return
-    dragRef.current.active = false
-    event.currentTarget.classList.remove('is-dragging')
-    goTo(Math.round(event.currentTarget.scrollLeft / event.currentTarget.clientWidth))
-  }
-
-  return (
-    <section className="project-viewer" role="dialog" aria-modal="true" aria-label={`${project.title}项目详情`}>
-      <header className="project-viewer-header">
-        <button type="button" className="project-viewer-close" onClick={onClose} aria-label="关闭项目详情"><X size={19} /><span>返回项目</span></button>
-        <div className="project-viewer-title"><span>{project.index} / {project.year}</span><strong>{project.title}</strong><small>{project.subtitle}</small></div>
-        <div className="project-viewer-controls">
-          <span>{String(currentIndex + 1).padStart(2, '0')} / {String(gallery.length).padStart(2, '0')}</span>
-          <small>滚轮翻页 · SCROLL</small>
-        </div>
-      </header>
-      <div className="project-viewer-viewport" ref={viewportRef} onScroll={handleScroll} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
-        {gallery.map((item, index) => (
-          <figure className="project-viewer-slide" key={`${index}-${item.src}`}>
-            <img src={item.src} alt={`${project.title}—${item.caption}`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'low'} draggable="false" />
-            <figcaption>
-              {index === 0 && project.description ? (
-                <div>
-                  <span>{item.caption}</span>
-                  <details style={{ whiteSpace: 'pre-line', maxHeight: '16vh', overflowY: 'auto', userSelect: 'text' }}>
-                    <summary style={{ cursor: 'pointer' }}>项目介绍</summary>
-                    {project.description}
-                  </details>
-                </div>
-              ) : <span>{item.caption}</span>}
-              <small>滚轮 / 拖动 / 滑动浏览 · SCROLL / DRAG / SWIPE</small>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function CollaborationCollection({ collection, onClose, onOpenProject }) {
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = previousOverflow }
   }, [])
-
-  return (
-    <section className="collaboration-collection" role="dialog" aria-modal="true" aria-label={`${collection.title}项目列表`}>
-      <header className="collection-header">
-        <button type="button" className="collection-close" onClick={onClose} aria-label="返回合作展示"><X size={18} /><span>返回合作</span></button>
-        <div className="collection-header-title"><span>{collection.num} / COLLABORATION</span><strong>{collection.title}</strong></div>
-        <span className="collection-count">{String(collection.projects.length).padStart(2, '0')} PROJECTS</span>
-      </header>
-
-      <div className="collection-intro shell">
-        <span>{collection.english}</span>
-        <div><h2>{collection.title}</h2><p>{collection.description}</p></div>
-      </div>
-
-      <div className="collection-grid shell">
-        {collection.projects.map((item, index) => (
-          <article className={`collection-card ${item.project ? 'is-available' : 'is-placeholder'}`} key={item.id}>
-            {item.project ? (
-              <button type="button" className="collection-card-image" onClick={() => onOpenProject(item.project)} aria-label={`查看${item.title}项目详情`}>
-                <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
-                <span>查看详情 <MoveRight size={17} /></span>
-              </button>
-            ) : (
-              <div className="collection-card-placeholder" aria-label={`${item.title}内容待补充`}>
-                <strong>{collection.num}.{String(index + 1).padStart(2, '0')}</strong>
-                <span>CONTENT TO FOLLOW</span>
-              </div>
-            )}
-            <div className="collection-card-copy">
-              <small>{collection.title}</small>
-              <h3>{item.title}</h3>
-              <p>{item.subtitle}</p>
-            </div>
-            <footer><time>{item.year}</time><span>{item.project ? '查看项目' : '项目框架'}</span></footer>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function App() {
   const navFrameRef = useRef(null)
   const [navScrolled, setNavScrolled] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [pricingOpen, setPricingOpen] = useState(false)
-  const [activeProject, setActiveProject] = useState(null)
-  const [activeCollection, setActiveCollection] = useState(null)
   const [portfolioOpen, setPortfolioOpen] = useState(false)
   const [theme, setTheme] = useState(() => window.localStorage.getItem('funnnny-theme') || 'light')
 
@@ -601,27 +439,28 @@ function App() {
         <img className="hero-video" src={home.heroImage} alt={home.heroImageAlt} decoding="async" fetchPriority="high" />
         <div className="hero-shade" />
         <header className={`nav shell ${navScrolled ? 'is-scrolled' : ''}`}>
-          <a className="brand" href="#home" aria-label={`${studioTitle} 返回首页`}>
+          <a className="brand" href="#home" aria-label={studioTitle + t(' 返回首页', ' home')}>
             <img className="brand-mark" src={home.logo} alt="" aria-hidden="true" />
             <span className="brand-name">{home.studioName} <b>{home.studioSuffix}</b></span>
           </a>
-          <nav aria-label="主导航">
-            <a href="#works"><strong>作品</strong><small>WORKS</small></a>
-            <a href="#collaboration"><strong>合作</strong><small>COLLABORATION</small></a>
-            <a href="#contact"><strong>联系</strong><small>CONTACT</small></a>
-            <button type="button" className="nav-portfolio" onClick={openPortfolio} aria-haspopup="dialog" aria-expanded={portfolioOpen} aria-controls="portfolio-dialog"><strong>{book.title}</strong><small>{book.english}</small></button>
+          <nav aria-label={t('主导航','Main navigation')}>
+            <a href="#works"><strong>{t('作品', 'Works')}</strong>{!en && <small>WORKS</small>}</a>
+            <a href="#collaboration"><strong>{t('合作', 'Collaboration')}</strong>{!en && <small>COLLABORATION</small>}</a>
+            <a href="#contact"><strong>{t('联系', 'Contact')}</strong>{!en && <small>CONTACT</small>}</a>
+            <button type="button" className="nav-portfolio" onClick={openPortfolio} aria-haspopup="dialog" aria-expanded={portfolioOpen} aria-controls="portfolio-dialog"><strong>{book.title}</strong>{!en && <small>{book.english}</small>}</button>
           </nav>
           <div className="nav-actions">
             <button type="button" className="nav-portfolio-mobile" onClick={openPortfolio} aria-haspopup="dialog" aria-expanded={portfolioOpen} aria-controls="portfolio-dialog">{book.title}</button>
-            <button type="button" className="theme-toggle" onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? '切换到日间模式' : '切换到夜间模式'} title={theme === 'dark' ? '日间模式' : '夜间模式'}>
+            <LanguageToggle />
+            <button type="button" className="theme-toggle" onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t('切换到日间模式','Light mode') : t('切换到夜间模式','Dark mode')} title={theme === 'dark' ? t('日间模式','Light mode') : t('夜间模式','Dark mode')}>
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
-            <button type="button" className="nav-pricing" onClick={() => { setPricingOpen((open) => !open); setProfileOpen(false) }} aria-expanded={pricingOpen} aria-controls="pricing-panel"><span className="pricing-dot" aria-hidden="true" />明细 <small>PRICING</small></button>
-            <button type="button" className="nav-contact" onClick={() => { setProfileOpen((open) => !open); setPricingOpen(false) }} aria-expanded={profileOpen} aria-controls="profile-panel"><span className="person-dot" />个人介绍 <small>ABOUT</small></button>
+            <button type="button" className="nav-pricing" onClick={() => { setPricingOpen((open) => !open); setProfileOpen(false) }} aria-expanded={pricingOpen} aria-controls="pricing-panel"><span className="pricing-dot" aria-hidden="true" />{t('明细','Pricing')} {!en && <small>PRICING</small>}</button>
+            <button type="button" className="nav-contact" onClick={() => { setProfileOpen((open) => !open); setPricingOpen(false) }} aria-expanded={profileOpen} aria-controls="profile-panel"><span className="person-dot" />{t('个人介绍','About')} {!en && <small>ABOUT</small>}</button>
           </div>
         </header>
-        <aside className={`profile-panel ${profileOpen ? 'is-open' : ''}`} id="profile-panel" role="dialog" aria-label="个人介绍" aria-hidden={!profileOpen}>
-          <div className="profile-panel-head"><span>{profile.panelTitle}</span><button type="button" onClick={() => setProfileOpen(false)} aria-label="关闭个人介绍">×</button></div>
+        <aside className={`profile-panel ${profileOpen ? 'is-open' : ''}`} id="profile-panel" role="dialog" aria-label={t('个人介绍', 'About')} aria-hidden={!profileOpen}>
+          <div className="profile-panel-head"><span>{profile.panelTitle}</span><button type="button" onClick={() => setProfileOpen(false)} aria-label={t('关闭个人介绍', 'Close profile')}>×</button></div>
           <div className="profile-panel-body">
             {profile.portrait && <div className="profile-panel-portrait"><img src={profileOpen ? profile.portrait : undefined} alt={profile.portraitAlt} decoding="async" /></div>}
             <div className="profile-panel-copy">
@@ -657,8 +496,8 @@ function App() {
             {contact.location && <span><MapPin size={15} />{contact.location}</span>}
           </div>
         </aside>
-        <aside className={`profile-panel pricing-panel ${pricingOpen ? 'is-open' : ''}`} id="pricing-panel" role="dialog" aria-label="报价明细" aria-hidden={!pricingOpen}>
-          <div className="profile-panel-head"><span>{pricing.panelTitle}</span><button type="button" onClick={() => setPricingOpen(false)} aria-label="关闭报价明细">×</button></div>
+        <aside className={`profile-panel pricing-panel ${pricingOpen ? 'is-open' : ''}`} id="pricing-panel" role="dialog" aria-label={t('报价明细', 'Pricing')} aria-hidden={!pricingOpen}>
+          <div className="profile-panel-head"><span>{pricing.panelTitle}</span><button type="button" onClick={() => setPricingOpen(false)} aria-label={t('关闭报价明细', 'Close pricing')}>×</button></div>
           <div className="pricing-intro">
             <span>{pricing.eyebrow}</span>
             <h2>{pricing.title}<em>{pricing.subtitle}</em></h2>
@@ -667,7 +506,7 @@ function App() {
           <div className="pricing-grid">
             {pricing.groups.map(({ number, title, english, featured, rows }, index) => (
               <article key={index} className={featured ? 'pricing-feature' : undefined}>
-                <h3><span>{number}</span>{title} <small>{english}</small></h3>
+                <h3><span>{number}</span>{title} {!en && <small>{english}</small>}</h3>
                 {rows.map(({ label, price }, row) => <div className="pricing-row" key={row}><span>{label}</span><strong>{price}</strong></div>)}
               </article>
             ))}
@@ -685,10 +524,10 @@ function App() {
             <p className="eyebrow">{home.eyebrow}</p>
             <h1>{home.title}</h1>
             <p className="hero-slogan">{home.slogan}</p>
-            <p className="hero-slogan-en">{home.sloganEnglish}</p>
+            {!en && <p className="hero-slogan-en">{home.sloganEnglish}</p>}
             <div className="hero-identity">
               <strong>{home.identityName}</strong>
-              <span>{home.identityEnglish}</span>
+              {!en && <span>{home.identityEnglish}</span>}
               <small>{home.identityEducation}</small>
             </div>
           </div>
@@ -698,11 +537,22 @@ function App() {
       <section className="works section" id="works">
         <div className="shell section-heading works-heading"><span>{home.worksKicker}</span><h2>{home.worksHeading}</h2></div>
         <div className="project-list shell">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <article className="project" key={project.index}>
-              <div className="project-rail"><div className="project-identity"><strong>{project.index}</strong>{project.logo && <DeferredImage className="project-logo" src={project.logo} alt={`${project.title}项目图标`} />}<h3>{project.title}</h3></div><time>{project.year}</time></div>
+              <div className="project-rail">
+                <div className="project-identity">
+                  <strong>{project.index}</strong>
+                  {project.logo && <DeferredImage className="project-logo" src={project.logo} alt={project.title + t('项目图标', ' logo')} />}
+                  <h3>{project.title}</h3>
+                </div>
+                <time>{project.year}</time>
+              </div>
               <div className="project-main">
-                <button type="button" className="project-image" onClick={() => setActiveProject(project)} aria-label={`查看${project.title}项目详情`}><DeferredImage src={project.image} alt={project.title} /><span className="project-open-cue">查看项目 <MoveRight size={17} /></span></button>
+                <button type="button" className="project-image" aria-haspopup="dialog"
+                  onClick={() => openProject('works', index)} aria-label={t('查看', 'View ') + project.title}>
+                  <DeferredImage src={thumbnails[project.image] || project.image} alt={project.title} />
+                  <span className="project-open-cue">{t('查看项目', 'View project')} <MoveRight size={17} /></span>
+                </button>
                 <div className="project-copy"><p>{project.subtitle}</p></div>
               </div>
             </article>
@@ -710,28 +560,30 @@ function App() {
         </div>
       </section>
 
-      {activeCollection && <CollaborationCollection collection={activeCollection} onClose={() => setActiveCollection(null)} onOpenProject={setActiveProject} />}
-      {activeProject && <ProjectViewer project={activeProject} onClose={() => setActiveProject(null)} />}
-
       <section className="strengths collaboration section shell" id="collaboration">
         <div className="section-heading collaboration-heading"><span>{collaborations.kicker}</span><div><h2>{collaborations.title}</h2><p>{collaborations.description}</p></div></div>
         <div className="collaboration-project-rows">
-          {collaborationCollections.map((collection) => (
-            <section className="collaboration-project-row" key={collection.num}>
+          {groups.slice(1).map(group => group.projects.length > 0 && (
+            <section className="collaboration-project-row" key={group.id} id={group.id}>
               <header className="collaboration-row-heading">
-                <div><span>{collection.num} / {collection.english}</span><h3>{collection.title}</h3></div>
-                <p>{collection.description}</p>
+                <div><span>{group.kicker}</span><h3>{group.title}</h3></div>
+                <p>{group.description}</p>
               </header>
-              <CollaborationCarousel collection={collection} onOpenProject={setActiveProject} />
+              <CollaborationCarousel collection={group} onOpenProject={index => openProject(group.id, index)} />
             </section>
           ))}
+          <DrawingArchive library={data.drawings} studio={studioTitle} logo={home.logo} />
         </div>
       </section>
 
-      <ContactSection onOpenProject={setActiveProject} />
-      {portfolioOpen && <PortfolioDialog book={book} onClose={() => setPortfolioOpen(false)} />}
+      <ContactSection data={data} onOpenProject={project => openProject('works', projects.indexOf(project))} />
+      {currentGroup && <Viewer category={currentGroup} studio={studioTitle} logo={home.logo}
+        initialFolder={open.index} onClose={() => setOpen(null)} />}
+      {portfolioOpen && <PortfolioDialog lang={lang} book={book} onClose={() => setPortfolioOpen(false)} />}
     </main>
   )
 }
 
-export default App
+export default function App({ drawings = content.drawings, overrides = translations, source = content }) {
+  return <LocaleProvider overrides={overrides}><Portfolio drawings={drawings} source={source} /></LocaleProvider>
+}

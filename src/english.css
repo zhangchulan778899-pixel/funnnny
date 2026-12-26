@@ -1,0 +1,198 @@
+.collaboration .collaboration-project-row[id] { scroll-margin-top: 100px; }
+/* Size each repeated row against its viewport, independent of the images' intrinsic widths. */
+.collaboration-row-loop .collaboration-row-track {
+  width: 100%;
+  --visible: 4;
+  --gutter: 28px;
+  gap: var(--gutter);
+}
+.collaboration-row-track .collaboration-loop-set {
+  flex-basis: calc((100% + var(--gutter)) * var(--columns) / var(--visible) - var(--gutter));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+@media (max-width: 1000px) {
+  .collaboration-row-loop .collaboration-row-track { --visible: 2; --gutter: 22px; }
+}
+@media (max-width: 760px) {
+  .collaboration-row-loop .collaboration-row-track { --gutter: 12px; }
+}
+
+/* Match the language control to the existing theme switch in both languages. */
+.hero .nav .language-toggle {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  font: 500 11px/1 'DM Sans', Arial, sans-serif;
+  letter-spacing: .04em;
+  opacity: .86;
+  transition: opacity .2s, background .2s;
+}
+.hero .nav .language-toggle:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.hero .nav .nav-actions button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.hero .nav .nav-actions { min-width: 0; gap: clamp(14px, 1.42vw, 24px); }
+.hero .nav .nav-actions .theme-toggle { margin-left: -5px; }
+.hero .nav .nav-actions .nav-portfolio-mobile,
+.hero .nav .nav-actions .nav-pricing,
+.hero .nav .nav-actions .nav-contact { min-height: 34px; white-space: nowrap; }
+html[lang="en"] .hero .nav nav strong,
+html[lang="en"] .hero .nav .nav-actions :is(.nav-portfolio-mobile, .nav-pricing, .nav-contact) {
+  font: 500 13px/1.25 'DM Sans', Arial, sans-serif;
+  letter-spacing: .005em;
+}
+html[lang="en"] .hero .nav small { display: none; }
+@media (min-width: 1001px) and (max-width: 1250px) {
+  .hero .nav.shell nav {
+    position: static;
+    transform: none;
+    gap: clamp(14px, 1.8vw, 24px);
+  }
+  .hero .nav .brand { min-width: 0; }
+  .hero .nav .nav-actions { gap: 15px; }
+}
+@media (max-width: 1100px) {
+  .hero .nav .brand-name b { display: none; }
+  .hero .nav .nav-actions small { display: none; }
+}
+@media (max-width: 760px) {
+  .hero .nav.shell { width: calc(100% - 32px); }
+  .hero .nav.shell.is-scrolled { padding-inline: 14px; }
+  .hero .nav .nav-actions { gap: 13px; }
+  .hero .nav .brand { gap: 7px; }
+}
+@media (max-width: 680px) {
+  .hero .nav .language-toggle { width: 30px; height: 30px; font-size: 10px; }
+  .hero .nav .nav-actions { gap: clamp(10px, 3vw, 16px); }
+  .hero .nav .nav-actions :is(.nav-portfolio-mobile, .nav-pricing, .nav-contact),
+  html[lang="en"] .hero .nav .nav-actions :is(.nav-portfolio-mobile, .nav-pricing, .nav-contact) {
+    font-size: clamp(11px, 2.55vw, 13px);
+  }
+}
+@media (max-width: 450px) {
+  .hero .nav.shell { width: calc(100% - 22px); }
+  .hero .nav.shell.is-scrolled { padding-inline: 11px; }
+  .hero .nav .brand .brand-name { font-size: 16px !important; }
+  .hero .nav .nav-actions { gap: 10px; }
+}
+@media (max-width: 400px) {
+  .hero .nav .brand .brand-name { display: none; }
+  .hero .nav .nav-actions { gap: clamp(10px, 3.6vw, 15px); }
+}
+
+/* Allow a natural two-line English title over the original photograph. */
+html[lang="en"] {
+  --en-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --en-body: 'DM Sans', Arial, sans-serif;
+}
+html[lang="en"] .hero .hero-content { grid-template-columns: minmax(0, 1fr); }
+html[lang="en"] .hero .hero-center { width: 100%; text-wrap: balance; }
+html[lang="en"] .hero .hero-center .eyebrow {
+  font-size: clamp(8px, .7vw, 11px);
+  line-height: 1.5;
+  letter-spacing: clamp(1.7px, .22vw, 4px);
+  margin-bottom: clamp(20px, 3vh, 38px);
+}
+html[lang="en"] .hero .hero-center h1 {
+  margin: 0;
+  font: 500 clamp(34px, 8.9vw, 150px)/1 var(--en-display);
+  letter-spacing: -.048em;
+}
+html[lang="en"] .hero .hero-slogan {
+  margin: .14em 0 0;
+  font: 400 clamp(25px, 4.2vw, 72px)/1.12 var(--en-display);
+  letter-spacing: -.025em;
+}
+html[lang="en"] .hero .hero-identity { margin-top: clamp(32px, 6vh, 70px); }
+html[lang="en"] .hero .hero-identity strong {
+  font: 500 clamp(12px, .96vw, 16px)/1.5 var(--en-body);
+  letter-spacing: .025em;
+}
+html[lang="en"] .hero .hero-identity small {
+  margin-top: 0;
+  font: 400 clamp(10px, .76vw, 13px)/1.55 var(--en-body);
+  letter-spacing: .015em;
+  opacity: .78;
+}
+
+/* The longer English labels need more room in the two left-side panels. */
+html[lang="en"] .hero .profile-panel {
+  position: fixed;
+  width: min(705px, calc(100vw - 112px));
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  font-family: var(--en-body);
+}
+html[lang="en"]:not([data-theme="dark"]) .hero .profile-panel { background-color: rgb(244 244 241 / 89%); }
+html[lang="en"] .profile-panel .profile-panel-copy h2,
+html[lang="en"] .profile-panel .pricing-intro h2 {
+  font: 500 clamp(25px, 2.35vw, 35px)/1.12 var(--en-display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+html[lang="en"] .profile-panel .profile-panel-copy p,
+html[lang="en"] .profile-panel .pricing-intro p,
+html[lang="en"] .profile-panel .pricing-terms li { display: block; font-size: 12px; line-height: 1.55; }
+html[lang="en"] .profile-panel .profile-panel-copy .profile-lead {
+  font: 500 14px/1.55 var(--en-body);
+}
+html[lang="en"] .profile-panel .profile-panel-stats span { font-size: 10.5px; letter-spacing: .015em; }
+html[lang="en"] .profile-panel .profile-competition-grid p { font: 400 12px/1.42 var(--en-body); }
+html[lang="en"] .profile-panel .profile-competition-grid :is(time, strong) { font-size: 10px; }
+html[lang="en"] .profile-panel .profile-panel-contact > * { font-size: 11px; }
+html[lang="en"] .profile-panel .pricing-intro h2 { flex-wrap: wrap; gap: 4px 10px; }
+html[lang="en"] .profile-panel .pricing-intro h2 em {
+  font: 500 12px/1.3 var(--en-body);
+  letter-spacing: .04em;
+}
+html[lang="en"] .profile-panel .pricing-grid h3,
+html[lang="en"] .profile-panel .pricing-contact { font: 500 14px/1.35 var(--en-body); letter-spacing: -.015em; }
+html[lang="en"] .profile-panel .pricing-row { gap: 12px; line-height: 1.4; }
+html[lang="en"] .profile-panel .pricing-row,
+html[lang="en"] .profile-panel .pricing-row strong { font-size: 12px; }
+html[lang="en"] .profile-panel .pricing-terms li::before { font-size: 9px; top: 2px; }
+html[lang="en"] .profile-panel > * { flex-shrink: 0; }
+
+html[lang="en"] .contact .contact-dialogue h2 {
+  white-space: normal;
+  font-size: clamp(25px, 4vw, 68px);
+  letter-spacing: -.05em;
+}
+html[lang="en"] .contact .contact-intro { line-height: 1.58; text-wrap: pretty; }
+html[lang="en"] .contact .contact-qr-heading span { font: 500 21px/1.25 var(--en-display); }
+html[lang="en"] .contact .contact-qr-panel > p { font-size: 12px; line-height: 1.5; letter-spacing: normal; }
+html[lang="en"] .contact .contact-email { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+html[lang="en"] .contact .contact-email i { flex-shrink: 0; }
+@media (max-width: 1000px) {
+  html[lang="en"] .hero .profile-panel { width: min(690px, calc(100vw - 48px)); }
+}
+@media (max-width: 680px) {
+  html[lang="en"] .hero .profile-panel { width: calc(100vw - 32px); }
+  html[lang="en"] .hero .hero-center h1 { font-size: clamp(34px, 10.4vw, 70px); }
+  html[lang="en"] .hero .hero-slogan { font-size: clamp(23px, 6.4vw, 40px); }
+  html[lang="en"] .hero .hero-identity small { max-width: 33ch; }
+  html[lang="en"] .contact .contact-dialogue h2 { font-size: clamp(25px, 8vw, 44px); }
+  html[lang="en"] .contact .contact-bottom { gap: 12px; flex-wrap: wrap; letter-spacing: .07em; }
+}
+@media (max-width: 520px) {
+  html[lang="en"] .profile-panel .profile-panel-body { display: block; }
+  html[lang="en"] .profile-panel .profile-panel-portrait { width: 88px; float: left; margin: 0 17px 10px 0; }
+  html[lang="en"] .profile-panel .profile-panel-copy h2 { font-size: 23px; }
+  html[lang="en"] .profile-panel .profile-panel-copy .profile-lead { clear: both; padding-top: 4px; }
+  html[lang="en"] .profile-panel .profile-panel-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html[lang="en"] .profile-panel .profile-panel-stats strong { font-size: clamp(15px, 4.7vw, 20px); }
+  html[lang="en"] .profile-panel .profile-panel-stats span { font-size: 10px; overflow-wrap: anywhere; }
+}
